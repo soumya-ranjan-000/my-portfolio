@@ -32,8 +32,8 @@ function About() {
                     <div className="mt-10 max-w-xl space-y-5 text-lg leading-relaxed text-paper-muted">
                         <p>
                             I'm an SDET and automation engineer with a knack for building robust testing
-                            frameworks. From Salesforce suites at Wipro to agentic, AI-driven test tooling
-                            at TransUnion, I like the hard part: making tests fast, stable and trusted.
+                            frameworks. From Salesforce suites at Wipro and agentic test tooling at TransUnion
+                            to evaluating Etihad's AI voice and chat agents, I like the hard part: making tests fast, stable and trusted.
                         </p>
                         <p>
                             Outside work I explore new tech, contribute to open source and game. I believe

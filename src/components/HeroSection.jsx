@@ -11,7 +11,7 @@ const fadeUp = (delay = 0) => ({
 
 const tools = [
     'Playwright', 'Selenium', 'Robot Framework', 'RestAssured', 'Cucumber', 'TestNG',
-    'Testcontainers', 'Kafka', 'Docker', 'Jenkins', 'Grafana', 'MCP', 'RAG', 'Python', 'Java',
+    'Testcontainers', 'Kafka', 'Docker', 'Jenkins', 'Grafana', 'MCP', 'RAG', 'DeepEval', 'LangGraph', 'LangFuse', 'Python', 'Java',
 ];
 
 function HeroSection() {
@@ -34,9 +34,9 @@ function HeroSection() {
                     <motion.div {...fadeUp(0)} className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2">
                         <span className="chip border-primary-400/25 text-primary-300">
                             <span className="h-1.5 w-1.5 rounded-full bg-primary-400" />
-                            Currently SDET @ TransUnion
+                            Currently Senior AI Test Engineer @ Etihad Airways
                         </span>
-                        <span className="eyebrow">Bengaluru, IN</span>
+                        <span className="eyebrow">Abu Dhabi, UAE</span>
                     </motion.div>
 
                     <motion.h1 {...fadeUp(0.08)} className="display text-[3.4rem] sm:text-7xl lg:text-[5.75rem]">
@@ -46,8 +46,8 @@ function HeroSection() {
 
                     <motion.p {...fadeUp(0.16)} className="mt-8 max-w-xl text-lg leading-relaxed text-paper-muted">
                         I'm <span className="text-paper">Soumya Ranjan</span>, a QA automation engineer. I design
-                        automation frameworks, wire them into CI/CD, and lately build AI-assisted
-                        testing with agents, MCP servers and RAG pipelines.
+                        automation frameworks, wire them into CI/CD, and these days evaluate AI agents:
+                        LLM-as-a-judge, RAG validation and red teaming for voice and chat assistants.
                     </motion.p>
 
                     <motion.div {...fadeUp(0.24)} className="mt-10 flex flex-wrap items-center gap-3">

@@ -2,16 +2,31 @@
 export const aboutMeData = {
     overview: {
         yearsOfExperience: "5+", // Feb 2021 to 2026 is approx 5 years
-        certifications: "4",
+        certifications: "5",
         projects: "10+", // Kept as estimate, resume lists one main but implies many features
-        companies: "2" // Transunion, Wipro
+        companies: "3" // HTC Global Services (Etihad), Transunion, Wipro
     },
     workHistory: [
+        {
+            company: "HTC Global Services · Etihad Airways",
+            role: "Senior AI Test Engineer (AI Evaluation) | SDET",
+            location: "Abu Dhabi, UAE · On-site",
+            duration: "08.2026 - Current",
+            description: "Evaluating Etihad's AI voice agent (booking IVR) and agentic web chatbot: multi-turn simulation, LLM-as-a-judge, RAG validation and red teaming.",
+            achievements: [
+                "Voice IVR: architected a Python + LangGraph evaluation simulator for Etihad's Cognigy-powered IVR, using Azure STT/TTS and ElevenLabs to mock audio for end-to-end acoustic and semantic testing of multi-turn workflows.",
+                "Voice IVR: benchmarked context retention, hallucination rate and policy compliance with DeepEval; validated RAG answers against Oracle databases and enterprise documents for FAQs, Meals, Baggage, Flight Status and Seat Selection.",
+                "Voice IVR: engineered a dataset of 1,000+ multi-turn scenarios synthesized from business rules, including adversarial edge cases to stress-test guardrails.",
+                "Web chatbot: built a DeepEval harness for multi-turn state retention and automated tests verifying the LLM reliably triggers business APIs for Check-in, Booking Changes, Shuttle and Payments.",
+                "Web chatbot: implemented custom DeepEval metrics (Faithfulness, Answer Relevance, Contextual Relevancy) for the RAG pipeline, with LangFuse tracing to debug retrieval steps and agentic routing.",
+                "Web chatbot: designed automated red-teaming suites probing for prompt injection and jailbreaks, hardening the bot against adversarial and off-topic inputs."
+            ]
+        },
         {
             company: "Transunion",
             role: "SDET Engineer",
             location: "Bengaluru",
-            duration: "06.2025 - Current",
+            duration: "06.2025 - 07.2026",
             description: "Spearheading agentic automation and AI-driven testing initiatives.",
             achievements: [
                 "Built agentic automation frameworks using Playwright and Selenium tailored for AI agents.",
@@ -70,6 +85,7 @@ export const aboutMeData = {
         }
     ],
     certifications: [
+        "Kubernetes and Cloud Native Associate (KCNA)",
         "Microsoft AZ-900",
         "GitHub Copilot",
         "Oracle Cloud Infrastructure 2023 Certified Foundations Associate",
