@@ -38,8 +38,11 @@ export default function Articles() {
     imageAlt: 'Article asset',
   });
 
+  const formatDate = (d, month = 'short') =>
+    new Date(d).toLocaleDateString(undefined, { month, day: 'numeric', year: 'numeric' });
+
   return (
-    <div className="pt-20 pb-4 w-full px-2 md:px-3 max-w-full mx-auto min-h-[calc(100vh-5.5rem)]">
+    <div className="w-full min-h-[calc(100vh-5.5rem)] px-3 pb-10 md:px-5">
       <AnimatePresence mode="wait">
         {!selectedArticle ? (
           /* ================= LIST VIEW ================= */
@@ -49,89 +52,78 @@ export default function Articles() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.4 }}
+            className="shell py-16 md:py-24"
           >
-            {/* Header Section */}
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-6">
-                Technical <span className="gradient-text">Articles</span>
-              </h2>
-              <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-                Technical guides, test automation strategies, and development tips written by me.
+            <header className="mb-14">
+              <p className="eyebrow mb-6"><span className="text-secondary-400">02</span>&nbsp;&nbsp;Writing</p>
+              <h1 className="display text-6xl md:text-8xl">
+                Notes from the <em className="italic text-secondary-400">test bench</em>
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper-muted">
+                Technical guides, test automation strategies and lessons from building
+                AI-assisted QA tooling.
               </p>
-            </div>
+            </header>
 
             {loadingArticles ? (
-              <div className="flex flex-col items-center justify-center py-12">
-                <div className="w-10 h-10 border-4 border-secondary-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-                <p className="text-slate-400">Loading publications...</p>
-              </div>
-            ) : articles.length === 0 ? (
-              /* No dynamic articles yet state */
-              <div className="glass-card p-12 max-w-2xl mx-auto rounded-2xl relative overflow-hidden text-center">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/5 blur-[80px] rounded-full -mr-20 -mt-20"></div>
-                <h3 className="text-2xl font-bold text-white mb-4">Articles Brewing...</h3>
-                <p className="text-slate-400 mb-6">
-                  I'm currently writing deep dives on automation testing, microservice orchestration, and UI design systems. Check back soon!
-                </p>
-                <span className="px-4 py-2 bg-secondary-500/10 text-secondary-400 rounded-full text-xs font-semibold border border-secondary-500/15">
-                  ✍️ Writing in progress...
-                </span>
-              </div>
-            ) : (
-              /* Beautiful Grid List */
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {articles.map((art, index) => (
-                  <motion.div
-                    key={art.slug}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1, duration: 0.4 }}
-                    onClick={() => setSelectedArticle(art)}
-                    className="glass-card group overflow-hidden border border-white/5 hover:border-secondary-500/30 transition-all duration-300 flex flex-col h-full cursor-pointer shadow-lg hover:shadow-secondary-500/5"
-                  >
-                    {/* Cover image banner */}
-                    <div className="aspect-[1.91/1] overflow-hidden relative bg-dark-900 border-b border-white/5">
-                      {art.coverImage ? (
-                        <img
-                          src={art.coverImage}
-                          alt={art.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-800 to-dark-700 text-slate-500 text-4xl">
-                          📝
-                        </div>
-                      )}
-                      <div className="absolute top-3 left-3 flex gap-2 flex-wrap">
-                        {art.tags && art.tags.slice(0, 2).map(tag => (
-                          <span key={tag} className="px-2 py-0.5 bg-black/60 backdrop-blur-md text-[10px] text-secondary-300 font-bold rounded border border-white/10 uppercase tracking-wide">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Excerpt Body details */}
-                    <div className="p-6 flex-grow flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-4 text-xs text-slate-500 mb-3 font-semibold">
-                          <span className="flex items-center gap-1"><FaCalendarAlt /> {new Date(art.publishDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                          <span className="flex items-center gap-1"><FaClock /> {art.readTime || '3 min read'}</span>
-                        </div>
-                        <h3 className="text-xl font-heading font-bold text-white group-hover:text-secondary-400 transition mb-3 line-clamp-2">
-                          {art.title}
-                        </h3>
-                        <p className="text-slate-400 text-sm line-clamp-3 leading-relaxed mb-4">
-                          {art.excerpt}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-xs text-secondary-400 font-bold group-hover:underline">
-                        <span>Read Article</span> <FaEye />
-                      </div>
-                    </div>
-                  </motion.div>
+              <div className="space-y-px border-t border-line">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <div key={i} className="h-40 animate-pulse border-b border-line bg-dark-800/30" />
                 ))}
               </div>
+            ) : articles.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-line px-6 py-20 text-center">
+                <p className="display text-4xl">Drafts in progress</p>
+                <p className="mx-auto mt-4 max-w-md text-paper-muted">
+                  Deep dives on automation testing, microservice validation and design systems are on the way.
+                </p>
+              </div>
+            ) : (
+              <ul className="border-t border-line">
+                {articles.map((art, index) => (
+                  <motion.li
+                    key={art.slug}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.06, duration: 0.4 }}
+                    className="border-b border-line"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => { setSelectedArticle(art); window.scrollTo({ top: 0 }); }}
+                      className="group grid w-full gap-5 py-8 text-left md:grid-cols-[140px_1fr_220px] md:gap-10"
+                    >
+                      <div className="font-mono text-xs leading-relaxed text-paper-dim">
+                        <div>{formatDate(art.publishDate)}</div>
+                        <div className="mt-1">{art.readTime || '3 min read'}</div>
+                      </div>
+                      <div className="min-w-0">
+                        <h2 className="display text-3xl transition-colors group-hover:text-secondary-300 md:text-4xl">
+                          {art.title}
+                        </h2>
+                        <p className="mt-3 line-clamp-2 max-w-2xl text-paper-muted">{art.excerpt}</p>
+                        {art.tags?.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {art.tags.slice(0, 3).map((tag) => (
+                              <span key={tag} className="chip py-0.5">{tag}</span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      {art.coverImage && (
+                        <div className="hidden aspect-[1.91/1] overflow-hidden rounded-xl border border-line bg-[#efeee8] md:block">
+                          <img
+                            src={art.coverImage}
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                      )}
+                    </button>
+                  </motion.li>
+                ))}
+              </ul>
             )}
           </motion.div>
         ) : (
@@ -142,7 +134,7 @@ export default function Articles() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.4 }}
-            className="w-full"
+            className="w-full pt-8"
           >
             <ReaderShell
               outlineItems={outlineItems}
@@ -153,11 +145,11 @@ export default function Articles() {
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <button
                   onClick={() => setSelectedArticle(null)}
-                      className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-slate-400 transition hover:bg-white/10 hover:text-white"
+                      className="btn-outline px-3.5 py-2 text-xs"
                 >
-                  <FaArrowLeft size={12} /> <span>Back to publications</span>
+                  <FaArrowLeft size={12} /> <span>All writing</span>
                 </button>
-                    <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
+                    <div className="flex items-center gap-4 font-mono text-[11px] text-paper-dim">
                       <span className="flex items-center gap-1.5">
                         <FaCalendarAlt /> {new Date(selectedArticle.publishDate).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}
                       </span>
@@ -169,7 +161,7 @@ export default function Articles() {
 
                 {/* Banner Header Image */}
                 {selectedArticle.coverImage && (
-                    <div className="mb-5 max-h-[280px] w-full overflow-hidden rounded-xl border border-white/10 shadow-xl">
+                    <div className="mb-5 max-h-[280px] w-full overflow-hidden rounded-xl border border-line">
                     <img src={selectedArticle.coverImage} alt={selectedArticle.title} className="w-full h-full object-contain bg-white" />
                   </div>
                 )}
@@ -178,12 +170,12 @@ export default function Articles() {
                   <div>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {selectedArticle.tags && selectedArticle.tags.map(tag => (
-                      <span key={tag} className="flex items-center gap-1 px-2.5 py-0.5 bg-secondary-500/10 text-secondary-400 text-[10px] font-bold rounded-full border border-secondary-500/15 uppercase tracking-wide">
+                      <span key={tag} className="chip border-secondary-400/25 py-0.5 text-secondary-300">
                         <FaTag size={8} /> {tag}
                       </span>
                     ))}
                   </div>
-                    <h1 className="text-3xl font-heading font-bold leading-tight text-white md:text-4xl">
+                    <h1 className="display text-4xl md:text-6xl">
                     {selectedArticle.title}
                   </h1>
                   </div>

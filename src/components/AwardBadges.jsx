@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTrophy, FaMedal, FaStar, FaAward, FaRibbon, FaTimes } from 'react-icons/fa';
 
@@ -122,51 +122,55 @@ const awards = [
 function AwardBadges() {
     const [selectedAward, setSelectedAward] = useState(null);
 
+    useEffect(() => {
+        if (!selectedAward) return;
+        const onKey = (e) => e.key === 'Escape' && setSelectedAward(null);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [selectedAward]);
+
     return (
         <div className="relative">
-            {/* Grid of Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto px-4 mt-2">
+            <ul className="grid border-t border-line md:grid-cols-2 md:gap-x-10">
                 {awards.map((award, idx) => {
                     const IconComponent = award.icon;
                     return (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 20 }}
+                        <motion.li
+                            key={award.id}
+                            initial={{ opacity: 0, y: 12 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            whileHover={{ y: -4 }}
-                            onClick={() => setSelectedAward(award)}
-                            transition={{ delay: idx * 0.05, duration: 0.4 }}
+                            transition={{ delay: (idx % 2) * 0.05, duration: 0.45 }}
                             viewport={{ once: true }}
-                            className={`group relative flex items-start gap-4 p-5 pt-8 rounded-xl bg-dark-800/30 backdrop-blur-md border border-white/5 hover:bg-dark-800/50 shadow-md ${award.glowColor} transition-all duration-300 cursor-pointer`}
+                            className="border-b border-line"
                         >
-                            {/* Company Badge (Top Right) */}
-                            <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-white/5 py-1 px-2.5 rounded-full border border-white/5 group-hover:border-white/10 transition-colors">
-                                <CompanyLogo logoKey={award.logo} sizeClass="w-3.5 h-3.5" />
-                                <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-slate-300">
-                                    {award.company}
+                            <button
+                                type="button"
+                                onClick={() => setSelectedAward(award)}
+                                className="group flex w-full items-start gap-4 py-6 text-left"
+                            >
+                                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-paper-muted transition-colors group-hover:border-primary-400/50 group-hover:text-primary-400">
+                                    <IconComponent className="h-4 w-4" />
                                 </span>
-                            </div>
-
-                            {/* Icon Badge container with gradient background */}
-                            <div className={`flex-shrink-0 p-3 rounded-lg bg-gradient-to-br ${award.color} bg-opacity-10 text-white shadow-inner transform group-hover:scale-110 transition-transform duration-300 mt-1`}>
-                                <IconComponent className="w-5 h-5 filter drop-shadow-md text-white" />
-                            </div>
-
-                            {/* Text Content */}
-                            <div className="flex-grow min-w-0 pr-16">
-                                <h3 className="text-sm font-bold text-white mb-1.5 group-hover:text-primary-300 transition-colors line-clamp-1">
-                                    {award.title}
-                                </h3>
-                                <p className="text-slate-400 text-xs leading-relaxed line-clamp-2">
-                                    {award.description}
-                                </p>
-                            </div>
-                        </motion.div>
+                                <span className="min-w-0 flex-1">
+                                    <span className="flex items-center gap-2">
+                                        <CompanyLogo logoKey={award.logo} sizeClass="w-3.5 h-3.5" />
+                                        <span className="eyebrow">{award.company}</span>
+                                    </span>
+                                    <span className="mt-1.5 block text-lg font-medium text-paper transition-colors group-hover:text-primary-300">
+                                        {award.title}
+                                    </span>
+                                    <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-paper-muted">
+                                        {award.description}
+                                    </span>
+                                </span>
+                                <span className="mt-1 font-mono text-xs text-paper-dim transition-transform group-hover:translate-x-0.5 group-hover:text-paper">→</span>
+                            </button>
+                        </motion.li>
                     );
                 })}
-            </div>
+            </ul>
 
-            {/* Popup / Lightbox Overlay on Click */}
+            {/* Detail dialog */}
             <AnimatePresence>
                 {selectedAward && (
                     <motion.div
@@ -174,48 +178,45 @@ function AwardBadges() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={() => setSelectedAward(null)}
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 cursor-pointer"
+                        className="fixed inset-0 z-[60] flex items-center justify-center bg-dark-950/80 p-4 backdrop-blur-sm"
                     >
                         <motion.div
-                            initial={{ scale: 0.95, y: 15 }}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="award-dialog-title"
+                            initial={{ scale: 0.97, y: 12 }}
                             animate={{ scale: 1, y: 0 }}
-                            exit={{ scale: 0.95, y: 15 }}
-                            onClick={(e) => e.stopPropagation()} // Prevent closing when clicking content
-                            className="relative w-full max-w-lg rounded-2xl bg-dark-800/90 border border-white/10 shadow-2xl p-6 overflow-hidden glass cursor-default"
+                            exit={{ scale: 0.97, y: 12 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-dark-800 p-7 shadow-2xl"
                         >
-                            {/* Close Button */}
                             <button
                                 onClick={() => setSelectedAward(null)}
-                                className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
+                                className="absolute right-5 top-5 text-paper-dim transition-colors hover:text-paper"
+                                aria-label="Close"
                             >
-                                <FaTimes className="w-4 h-4" />
+                                <FaTimes className="h-4 w-4" />
                             </button>
 
-                            {/* Header (Company Logo + Name) */}
-                            <div className="flex items-center gap-2 mb-4">
+                            <div className="mb-5 flex items-center gap-2">
                                 <CompanyLogo logoKey={selectedAward.logo} sizeClass="w-5 h-5" />
-                                <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary-400">
-                                    {selectedAward.company} Award
-                                </span>
+                                <span className="eyebrow text-primary-400">{selectedAward.company} award</span>
                             </div>
 
-                            {/* Title */}
-                            <h2 className="text-xl font-bold text-white mb-3">
+                            <h2 id="award-dialog-title" className="display text-4xl">
                                 {selectedAward.title}
                             </h2>
 
-                            {/* Description */}
-                            <p className="text-slate-300 text-sm leading-relaxed mb-5">
+                            <p className="mt-4 text-sm leading-relaxed text-paper-muted">
                                 {selectedAward.description}
                             </p>
 
-                            {/* Image (Certificate / Award) if present */}
                             {selectedAward.image && (
-                                <div className="mt-4 border border-white/10 rounded-lg overflow-hidden bg-black/40">
+                                <div className="mt-6 overflow-hidden rounded-lg border border-line bg-dark-950">
                                     <img
                                         src={selectedAward.image}
                                         alt={selectedAward.title}
-                                        className="w-full h-auto max-h-[260px] object-contain rounded-md"
+                                        className="h-auto max-h-[300px] w-full object-contain"
                                         loading="lazy"
                                     />
                                 </div>

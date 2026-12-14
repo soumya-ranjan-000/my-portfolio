@@ -1,115 +1,115 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { HiArrowRight } from 'react-icons/hi';
+import { aboutMeData } from '../data/aboutMe';
+
+const fadeUp = (delay = 0) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+});
+
+const tools = [
+    'Playwright', 'Selenium', 'Robot Framework', 'RestAssured', 'Cucumber', 'TestNG',
+    'Testcontainers', 'Kafka', 'Docker', 'Jenkins', 'Grafana', 'MCP', 'RAG', 'Python', 'Java',
+];
 
 function HeroSection() {
-    const [text] = useState("Soumya");
+    const { overview } = aboutMeData;
+    const report = [
+        { k: 'experience', v: `${overview.yearsOfExperience} yrs` },
+        { k: 'companies', v: overview.companies },
+        { k: 'certifications', v: overview.certifications },
+        { k: 'projects', v: overview.projects },
+    ];
 
     return (
-        <div className="relative flex flex-col md:flex-row items-center justify-between gap-10 md:gap-16 pt-16 pb-20 min-h-[calc(100vh-7rem)] max-w-6xl mx-auto z-10 px-4">
-            
-            {/* Background Image with Black-and-White fading gradient overlay */}
-            <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 h-full overflow-hidden pointer-events-none z-0 opacity-70">
-                <img 
-                    src="/images/hero.png" 
-                    alt="Background Portrait" 
-                    className="w-full h-full object-cover object-center filter grayscale contrast-125 brightness-100 scale-100 transition-all duration-700"
-                />
-                {/* Fading gradients to blend the image edges seamlessly into the black page background */}
-                <div className="absolute left-0 top-0 bottom-0 w-1/3 bg-gradient-to-r from-black to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black to-transparent" />
+        <section className="relative overflow-hidden">
+            {/* Background texture */}
+            <div className="pointer-events-none absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)]" />
+
+            <div className="shell relative grid items-center gap-12 pb-16 pt-14 md:pt-20 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:pb-24">
+                {/* Copy */}
+                <div>
+                    <motion.div {...fadeUp(0)} className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <span className="chip border-primary-400/25 text-primary-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary-400" />
+                            Currently SDET @ TransUnion
+                        </span>
+                        <span className="eyebrow">Bengaluru, IN</span>
+                    </motion.div>
+
+                    <motion.h1 {...fadeUp(0.08)} className="display text-[3.4rem] sm:text-7xl lg:text-[5.75rem]">
+                        I build the tests that let teams{' '}
+                        <em className="italic text-primary-400">ship with confidence.</em>
+                    </motion.h1>
+
+                    <motion.p {...fadeUp(0.16)} className="mt-8 max-w-xl text-lg leading-relaxed text-paper-muted">
+                        I'm <span className="text-paper">Soumya Ranjan</span>, a QA automation engineer. I design
+                        automation frameworks, wire them into CI/CD, and lately build AI-assisted
+                        testing with agents, MCP servers and RAG pipelines.
+                    </motion.p>
+
+                    <motion.div {...fadeUp(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
+                        <Link to="/projects" className="btn-primary group">
+                            See my work
+                            <HiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                        </Link>
+                        <Link to="/contact" className="btn-outline">
+                            Get in touch
+                        </Link>
+                    </motion.div>
+                </div>
+
+                {/* Portrait + report card */}
+                <motion.figure
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative mx-auto w-full max-w-sm lg:max-w-none"
+                >
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-dark-800">
+                        <img
+                            src="/images/hero.png"
+                            alt="Portrait of Soumya Ranjan"
+                            className="h-full w-full object-cover object-top grayscale contrast-110"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-dark-950 via-dark-950/60 to-transparent" />
+                    </div>
+
+                    {/* Test-report overlay */}
+                    <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-line bg-dark-900/85 p-4 font-mono text-[11.5px] backdrop-blur-md">
+                        <div className="mb-3 flex items-center justify-between text-paper-dim">
+                            <span>$ run profile.spec</span>
+                            <span className="text-primary-400">PASS</span>
+                        </div>
+                        <ul className="space-y-1.5">
+                            {report.map((r) => (
+                                <li key={r.k} className="flex items-center gap-2">
+                                    <span className="text-primary-400">✓</span>
+                                    <span className="text-paper-muted">{r.k}</span>
+                                    <span className="flex-1 border-b border-dotted border-line" />
+                                    <span className="text-paper">{r.v}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </figcaption>
+                </motion.figure>
             </div>
 
-            {/* Left Column: Intro Text */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left md:w-7/12 relative z-10 max-w-xl">
-                {/* Background glow behind text */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] bg-white/5 rounded-full blur-[120px] -z-10" />
-
-                {/* Intro Badge */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-6"
-                >
-                    <span className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-slate-200 text-sm font-medium backdrop-blur-sm">
-                        👋 Welcome to my portfolio
-                    </span>
-                </motion.div>
-
-                {/* Main Heading */}
-                <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2, duration: 0.5 }}
-                    className="text-4xl md:text-6xl lg:text-7xl hero-heading mb-6 leading-tight"
-                >
-                    Hi, I'm <span className="hero-heading">{text}</span>
-                </motion.h1>
-
-                {/* Subheading / Typing Effect */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3, duration: 0.5 }}
-                    className="text-lg md:text-xl hero-subtitle mb-10 font-light max-w-lg"
-                >
-                    <TypingEffect text=" A QA Automation Engineer & SDET building modern systems to ensure quality." />
-                </motion.div>
-
-                {/* CTA Buttons */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4, duration: 0.5 }}
-                    className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-                >
-                    <Link to="/projects" className="btn-monochrome text-center">
-                        View My Work
-                    </Link>
-                    <Link to="/contact" className="btn-outline text-center">
-                        Contact Me
-                    </Link>
-                </motion.div>
+            {/* Tool marquee */}
+            <div className="relative border-y border-line py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <div className="flex w-max animate-marquee gap-10 font-mono text-xs uppercase tracking-[0.2em] text-paper-dim">
+                    {[...tools, ...tools].map((t, i) => (
+                        <span key={i} className="flex items-center gap-10">
+                            {t}
+                            <span className="text-primary-400/50">/</span>
+                        </span>
+                    ))}
+                </div>
             </div>
-
-            {/* Right Column: Empty space so text layout remains balanced with background image */}
-            <div className="hidden md:block md:w-5/12 h-64 pointer-events-none" />
-
-            {/* Floating Elements (Decorative) */}
-            <motion.div
-                animate={{ y: [0, -20, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-24 left-[5%] w-10 h-10 bg-white/5 backdrop-blur-md border border-primary-400/20 rounded-xl rotate-12 -z-10 hidden lg:block"
-            />
-        </div>
+        </section>
     );
 }
-
-// Simple Typing Component
-const TypingEffect = ({ text, speed = 50 }) => {
-    const [displayed, setDisplayed] = useState('');
-
-    useEffect(() => {
-        setDisplayed('');
-        let i = 0;
-        const interval = setInterval(() => {
-            if (i < text.length) {
-                setDisplayed((prev) => prev + text.charAt(i));
-                i++;
-            } else {
-                clearInterval(interval);
-            }
-        }, speed);
-        return () => clearInterval(interval);
-    }, [text, speed]);
-
-    return (
-        <span>
-            {displayed}
-            <span className="animate-pulse">|</span>
-        </span>
-    );
-};
 
 export default HeroSection;

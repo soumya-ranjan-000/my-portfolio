@@ -135,7 +135,7 @@ export function useCMS() {
         });
 
         // Filter out drafts for public viewing
-        const publishedProjects = mergedProjects.filter(p => p.status !== 'draft');
+        const publishedProjects = mergedProjects.filter(p => p.slug && p.status !== 'draft');
         setProjects(publishedProjects);
 
         // 4. Merge articles: dynamic CMS fetches override/extend local build-time modules
@@ -146,7 +146,7 @@ export function useCMS() {
           }
         });
 
-        const activeArticles = mergedArticles.filter(a => a.status !== 'draft');
+        const activeArticles = mergedArticles.filter(a => a.slug && a.status !== 'draft');
         activeArticles.sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
         setArticles(activeArticles);
 

@@ -42,6 +42,11 @@ function MainContentLayout() {
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith('/admin');
 
+  // Start each page at the top on navigation
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   useEffect(() => {
     if (isAdminPath) {
       document.documentElement.classList.add('admin-theme');
@@ -72,7 +77,7 @@ function MainContentLayout() {
   return (
     <div className="relative z-10 flex flex-col min-h-screen w-full">
       <Navbar />
-      <main className="flex-grow container mx-auto px-4 py-8 pt-16 sm:px-6 lg:px-8">
+      <main className="flex-grow w-full pt-16">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
@@ -91,9 +96,7 @@ function App() {
   return (
     <Router>
       <AdminShortcutListener />
-      <div className="relative min-h-screen bg-black text-slate-200 overflow-x-hidden selection:bg-primary-500/30">
-
-
+      <div className="relative min-h-screen bg-dark-900 text-paper overflow-x-hidden">
         {/* Content Wrapper */}
         <MainContentLayout />
       </div>

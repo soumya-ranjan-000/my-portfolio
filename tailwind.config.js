@@ -7,46 +7,64 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        heading: ['Outfit', 'sans-serif'],
+        sans: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        heading: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
+        // Warm near-black neutrals
         dark: {
-          900: '#0a0a0a', // Almost black
-          800: '#121212', // Dark background
-          700: '#1a1a1a', // Card background
+          950: '#080807',
+          900: '#0c0c0b',
+          800: '#131312',
+          700: '#1b1b19',
+          600: '#252523',
         },
+        paper: {
+          DEFAULT: '#ecebe5',
+          muted: '#a3a199',
+          dim: '#64625c',
+        },
+        line: '#232321',
+        // Signal green — "all checks passing"
         primary: {
-          400: '#22d3ee', // Cyan
-          500: '#06b6d4',
-          600: '#0891b2',
+          200: '#ebffc2',
+          300: '#dcff8a',
+          400: '#c8f25a',
+          500: '#b4e33d',
+          600: '#8fb827',
+          700: '#6d8c1c',
         },
+        // Warm amber — used for writing / articles
         secondary: {
-          400: '#a78bfa', // Violet
-          500: '#8b5cf6',
-          600: '#7c3aed',
-        }
+          300: '#ffd08a',
+          400: '#f5b454',
+          500: '#e89a2c',
+          600: '#c47a14',
+          700: '#9a5f10',
+        },
+      },
+      letterSpacing: {
+        tightest: '-0.045em',
       },
       animation: {
-        'blob': 'blob 7s infinite',
         'fade-in': 'fadeIn 0.5s ease-out forwards',
-        'float': 'float 6s ease-in-out infinite',
+        'blink': 'blink 1.1s steps(2, start) infinite',
+        'marquee': 'marquee 40s linear infinite',
       },
       keyframes: {
-        blob: {
-          '0%': { transform: 'translate(0px, 0px) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-          '100%': { transform: 'translate(0px, 0px) scale(1)' },
-        },
         fadeIn: {
           '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
-        }
+        blink: {
+          to: { visibility: 'hidden' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
     },
   },

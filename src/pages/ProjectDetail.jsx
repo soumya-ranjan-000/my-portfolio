@@ -97,16 +97,16 @@ function ProjectDetail() {
 
   if (loadingProjects || loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-900 text-slate-200">
+      <div className="min-h-[70vh] flex items-center justify-center text-paper">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-lg font-medium text-slate-400">Loading project details...</p>
+          <div className="w-8 h-8 border-2 border-primary-400 border-t-transparent rounded-full animate-spin"></div>
+          <p className="font-mono text-xs text-paper-dim">loading project…</p>
         </div>
       </div>
     );
   }
 
-  if (!project) return <div className='mt-20 text-center text-white'>Project not found</div>;
+  if (!project) return <div className='shell py-32 text-center'><p className='display text-5xl'>Project not found</p></div>;
 
   const readerMarkdownComponents = createMarkdownComponents({
     accent: 'primary',
@@ -120,7 +120,7 @@ function ProjectDetail() {
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="min-h-[calc(100vh-5.5rem)] px-3 pb-10 pt-20 md:px-5"
+        className="min-h-[calc(100vh-5.5rem)] px-3 pb-10 pt-8 md:px-5"
       >
         <ReaderShell
           outlineItems={outlineItems}
@@ -130,10 +130,10 @@ function ProjectDetail() {
             <header className="border-b border-white/10 px-4 py-5 md:px-8 lg:px-10">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-400/80">
+                  <p className="eyebrow mb-3 text-primary-400">
                     Project brief
                   </p>
-                  <h1 className="text-3xl font-heading font-bold leading-tight text-white md:text-4xl">
+                  <h1 className="display text-4xl md:text-6xl">
                     {project.title}
                   </h1>
                 </div>
@@ -142,7 +142,7 @@ function ProjectDetail() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-white/10 bg-dark-900/70 px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-primary-500/50 hover:text-primary-400"
+                  className="btn-outline shrink-0 px-4 py-2"
                 >
                   <FaGithub /> <span>View Source</span>
                 </a>

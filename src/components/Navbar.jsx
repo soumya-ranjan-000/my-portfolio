@@ -1,9 +1,20 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import { HiMenuAlt4, HiX } from 'react-icons/hi';
 import { FaShieldAlt, FaSignOutAlt } from 'react-icons/fa';
 import { useGitHubAuth } from '../hooks/useGitHubAuth';
+
+const navLinks = [
+    { name: 'Work', path: '/projects' },
+    { name: 'Writing', path: '/articles' },
+    { name: 'About', path: '/about' },
+    { name: 'Contact', path: '/contact' },
+];
+
+function isActive(pathname, path) {
+    return pathname === path || pathname.startsWith(`${path}/`);
+}
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -11,19 +22,10 @@ function Navbar() {
     const location = useLocation();
     const { isAuthorized, logout } = useGitHubAuth();
 
-    const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'Projects', path: '/projects' },
-        { name: 'Articles', path: '/articles' },
-        { name: 'About', path: '/about' },
-        { name: 'Contact', path: '/contact' },
-    ];
-
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
-        };
-        window.addEventListener('scroll', handleScroll);
+        const handleScroll = () => setScrolled(window.scrollY > 8);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -32,153 +34,150 @@ function Navbar() {
     }, [location]);
 
     return (
-        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
-            <div
-                className={`mx-auto transition-all duration-500 border border-white/0 ${
-                    scrolled 
-                        ? 'bg-dark-900/60 backdrop-blur-xl shadow-2xl border-white/5 shadow-primary-500/5' 
-                        : 'bg-transparent'
-                }`}
-                style={{
-                    maxWidth: scrolled ? '88%' : '1240px',
-                    borderRadius: scrolled ? '24px' : '0px',
-                    paddingLeft: scrolled ? '1.5rem' : '1rem',
-                    paddingRight: scrolled ? '1.5rem' : '1rem',
-                }}
-            >
-                <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-2.5' : 'py-2'}`}>
-                    
-                    {/* Brand Section */}
-                    <Link to="/" className="flex items-center gap-2.5 group select-none">
-                        <div className="relative w-9 h-9 flex items-center justify-center rounded-xl overflow-hidden border border-white/10 group-hover:border-primary-500/40 shadow-inner group-hover:shadow-primary-500/10 transition-all duration-300">
-                            {/* Brand Logo Integration */}
-                            <img
-                                src="/logo.png"
-                                alt="Brand Logo"
-                                className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
-                                onError={(e) => {
-                                    e.target.onerror = null;
-                                    e.target.src = "https://ui-avatars.com/api/?name=Soumya+Ranjan&background=0D8ABC&color=fff";
-                                }}
-                            />
-                        </div>
-                        <span className="text-lg font-heading font-extrabold text-white tracking-wider group-hover:text-primary-400 transition-colors uppercase">
-                            Soumya<span className="text-primary-400 font-medium">.dev</span>
-                        </span>
-                    </Link>
+        <header
+            className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+                scrolled || isOpen
+                    ? 'border-b border-line bg-dark-900/80 backdrop-blur-xl'
+                    : 'border-b border-transparent bg-transparent'
+            }`}
+        >
+            <nav className="shell flex h-16 items-center justify-between">
+                {/* Brand */}
+                <Link to="/" className="group flex items-center gap-3 select-none" aria-label="Home">
+                    <span className="relative h-8 w-8 overflow-hidden rounded-full border border-line">
+                        <img
+                            src="/logo.png"
+                            alt=""
+                            className="h-full w-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
+                        />
+                    </span>
+                    <span className="font-mono text-[13px] tracking-tight text-paper">
+                        soumya<span className="text-paper-dim">.ranjan</span>
+                    </span>
+                </Link>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center gap-7">
-                        <ul className="flex items-center gap-7">
-                            {navLinks.map((link) => (
+                {/* Desktop navigation */}
+                <div className="hidden items-center gap-8 md:flex">
+                    <ul className="flex items-center gap-1">
+                        {navLinks.map((link) => {
+                            const active = isActive(location.pathname, link.path);
+                            return (
                                 <li key={link.name}>
                                     <Link
                                         to={link.path}
-                                        className={`relative text-xs font-semibold uppercase tracking-wider transition-colors hover:text-primary-400 ${
-                                            location.pathname === link.path ? 'text-white' : 'text-slate-400'
+                                        className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                                            active ? 'text-paper' : 'text-paper-muted hover:text-paper'
                                         }`}
                                     >
-                                        {link.name}
-                                        {location.pathname === link.path && (
-                                            <motion.div
-                                                layoutId="navbar-indicator"
-                                                className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full"
-                                                transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                                        {active && (
+                                            <motion.span
+                                                layoutId="nav-pill"
+                                                className="absolute inset-0 -z-10 rounded-full bg-white/[0.06] ring-1 ring-inset ring-line"
+                                                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                                             />
                                         )}
+                                        {link.name}
                                     </Link>
                                 </li>
-                            ))}
-                        </ul>
+                            );
+                        })}
+                    </ul>
 
-                        {/* Portal / Authorized Admin Shortcut Button */}
-                        {isAuthorized && (
-                            <div className="flex items-center gap-2.5 border-l border-white/10 pl-6 ml-1.5">
-                                <Link
-                                    to="/admin"
-                                    className="px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-500/50 text-[10px] font-bold text-emerald-400 hover:text-emerald-300 uppercase tracking-wider flex items-center gap-1.5 transition-all duration-200 select-none shadow shadow-emerald-500/5 hover:shadow-emerald-500/10"
-                                >
-                                    <FaShieldAlt size={10} className="animate-pulse text-emerald-400" />
-                                    CMS Dashboard
-                                </Link>
-                                <button
-                                    onClick={logout}
-                                    className="p-2 rounded-lg bg-white/5 border border-white/5 hover:bg-red-500/10 hover:border-red-500/20 text-slate-400 hover:text-red-400 transition-all duration-200"
-                                    title="Logout of CMS session"
-                                >
-                                    <FaSignOutAlt size={10} />
-                                </button>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Mobile Menu Toggle button */}
-                    <div className="md:hidden flex items-center gap-3">
-                        {isAuthorized && (
+                    {isAuthorized ? (
+                        <div className="flex items-center gap-2 border-l border-line pl-6">
                             <Link
                                 to="/admin"
-                                className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400"
-                                title="Admin Dashboard"
+                                className="flex items-center gap-1.5 rounded-full border border-primary-400/30 bg-primary-400/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-wider text-primary-300 transition hover:border-primary-400/60"
                             >
-                                <FaShieldAlt size={12} />
+                                <FaShieldAlt size={10} /> CMS
                             </Link>
-                        )}
-                        <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="p-2 text-slate-300 hover:text-white transition-colors"
+                            <button
+                                onClick={logout}
+                                className="rounded-full border border-line p-2 text-paper-muted transition hover:border-red-500/40 hover:text-red-400"
+                                title="Log out of CMS session"
+                                aria-label="Log out of CMS session"
+                            >
+                                <FaSignOutAlt size={10} />
+                            </button>
+                        </div>
+                    ) : (
+                        <a
+                            href="/resume.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex items-center gap-2 rounded-full border border-line py-1.5 pl-3 pr-3.5 text-sm text-paper transition hover:border-paper/40"
                         >
-                            {isOpen ? <HiX size={26} /> : <HiMenuAlt3 size={26} />}
-                        </button>
-                    </div>
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-60" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-400" />
+                            </span>
+                            Résumé
+                        </a>
+                    )}
                 </div>
-            </div>
 
-            {/* Mobile Navigation Dropdown Drawer */}
+                {/* Mobile toggle */}
+                <div className="flex items-center gap-2 md:hidden">
+                    {isAuthorized && (
+                        <Link
+                            to="/admin"
+                            className="rounded-full border border-primary-400/30 bg-primary-400/10 p-2 text-primary-300"
+                            title="Admin dashboard"
+                        >
+                            <FaShieldAlt size={12} />
+                        </Link>
+                    )}
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="-mr-2 p-2 text-paper"
+                        aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isOpen}
+                    >
+                        {isOpen ? <HiX size={24} /> : <HiMenuAlt4 size={24} />}
+                    </button>
+                </div>
+            </nav>
+
+            {/* Mobile drawer */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute top-18 left-4 right-4 bg-dark-900/90 backdrop-blur-2xl border border-white/5 rounded-2xl p-5 shadow-2xl md:hidden z-40"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                        className="overflow-hidden border-t border-line md:hidden"
                     >
-                        <ul className="flex flex-col gap-2.5">
-                            {navLinks.map((link) => (
-                                <li key={link.name}>
-                                    <Link
-                                        to={link.path}
-                                        className={`block text-sm font-semibold uppercase tracking-wider px-3.5 py-2.5 rounded-xl transition-all ${
-                                            location.pathname === link.path
-                                                ? 'bg-primary-500/10 text-primary-400 border border-primary-500/10'
-                                                : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
-                                        }`}
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                            {isAuthorized && (
-                                <li className="border-t border-white/5 pt-3 mt-1 flex flex-col gap-2">
-                                    <Link
-                                        to="/admin"
-                                        className="block text-center text-sm font-bold uppercase tracking-wider py-2.5 px-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl"
-                                    >
-                                        CMS Dashboard
-                                    </Link>
-                                    <button
-                                        onClick={logout}
-                                        className="w-full text-center text-xs font-bold uppercase tracking-wider py-2.5 bg-white/5 text-red-400 rounded-xl"
-                                    >
-                                        Logout Session
+                        <ul className="shell flex flex-col py-4">
+                            {[{ name: 'Home', path: '/' }, ...navLinks].map((link, i) => {
+                                const active = link.path === '/' ? location.pathname === '/' : isActive(location.pathname, link.path);
+                                return (
+                                    <li key={link.name}>
+                                        <Link
+                                            to={link.path}
+                                            className={`flex items-baseline gap-4 py-3 ${active ? 'text-paper' : 'text-paper-muted'}`}
+                                        >
+                                            <span className="font-mono text-[11px] text-paper-dim">0{i}</span>
+                                            <span className="font-display text-3xl">{link.name}</span>
+                                        </Link>
+                                    </li>
+                                );
+                            })}
+                            <li className="mt-3 flex gap-2 border-t border-line pt-4">
+                                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline flex-1">
+                                    Résumé
+                                </a>
+                                {isAuthorized && (
+                                    <button onClick={logout} className="btn-outline flex-1 text-red-400">
+                                        Log out
                                     </button>
-                                </li>
-                            )}
+                                )}
+                            </li>
                         </ul>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </nav>
+        </header>
     );
 }
 
