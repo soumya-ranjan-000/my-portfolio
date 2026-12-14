@@ -1,0 +1,13 @@
+{
+  "id": "test-data-management-system",
+  "slug": "test-data-management-system",
+  "title": "TDMS: Self-Healing Test Data Management",
+  "description": "A Go service that keeps airline test data (PNRs) permanently valid: it reads each QMetry test case's declared data requirement, verifies live bookings against validity rules, and retires and regenerates anything that has expired, been consumed or died, with an AI authoring tool that can't invent values.",
+  "image": "/images/projects/tdms/cover.png",
+  "github": "https://github.com/soumya-ranjan-000/TestDataManagementSystem",
+  "demo": "",
+  "status": "published",
+  "tags": ["go", "postgres", "test-data", "ai", "qmetry", "htmx"],
+  "notebooks": [],
+  "updatedAt": "2026-12-14T00:00:00.000Z"
+}
