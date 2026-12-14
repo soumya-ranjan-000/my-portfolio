@@ -9,7 +9,7 @@
 | **How** | QA declares the data a test needs in a YAML block on the test case; TDMS keeps a live PNR that matches it, forever |
 | **Stack** | Go 1.25 · PostgreSQL (pgx, JSONB) · server-rendered HTML + htmx · QMetry API · pluggable LLMs (OpenAI, Azure, Anthropic, Gemini, Ollama) |
 | **Size** | ~9,500 lines of Go, ~2,000 lines of tests, 4 SQL migrations |
-| **Proof** | 15 tested packages, 76 tests + 57 subtests, all passing ([see below](#proof-the-test-suite)) |
+| **Proof** | Running against a real QMetry project ([screenshots](#see-it-running)); 15 tested packages, 76 tests + 57 subtests, all passing ([test suite](#proof-the-test-suite)) |
 
 ## The problem
 
@@ -219,6 +219,40 @@ flowchart TB
 
 Why Postgres instead of a document store: the core is highly relational (test → slot → instances → environment → history), and it needs **atomic reservation** (two parallel runs must never take the same PNR) and **reporting** (valid counts per environment, failing replenishment). The flexible YAML block lives in a JSONB column, so there's no second database.
 
+## See it running
+
+These screenshots are from TDMS running against its real QMetry project (`ACP`, folder `/chatbot-booking-retrival`) and a mock reservation system (PSS) deployed on Render. Only the signed-in email address has been masked.
+
+### Dashboard
+
+Slot health per environment, the next scheduled heal run, recent runs, and recent problems. The `generation_failed` rows are real too: on 29 Sep the generator refused a requirement for airline `EY` because the dictionary didn't know it yet, instead of guessing.
+
+![TDMS dashboard: 4 valid PNRs in acp-dev, schedule, recent runs and problems](/images/projects/tdms/ui-dashboard.webp)
+
+### The self-healing loop, on a real test case
+
+`ACP-TC-1` expanded: its YAML block as written in QMetry, and its PNR history. Two earlier PNRs (`MS3JE9`, `JCV9SJ`) were found **dead** in the live system and retired with that reason; each time, the slot was refilled with a freshly generated PNR, and `UMWJS7` is the current valid one. Nobody rebuilt test data by hand.
+
+![Test case ACP-TC-1 with its TDMS block and PNR history showing two retired (dead) PNRs and the current valid one](/images/projects/tdms/ui-testcase-expanded.webp)
+
+### A heal run and its activity log
+
+A full heal run: sync found 7 test cases in the folder (4 carrying a TDMS block, none changed), then every live PNR was checked against the PSS with the rule result written in plain English, for example *"PNR UMWJS7 is valid: Rule booking_status: PASS, status TICKETED is in [CONFIRMED TICKETED]"*. The log is searchable, filterable and downloadable.
+
+![Run detail: 4 checked, 4 valid, with a step-by-step activity log](/images/projects/tdms/ui-run-detail.webp)
+
+### Every PNR it has ever created
+
+The creation report: 6 PNRs generated since the project started, what each one is now, and the run that created it. The two `dead` retirements match the history above.
+
+![Creation report: 6 PNRs created, 4 valid and 2 retired as dead](/images/projects/tdms/ui-generation-report.webp)
+
+### The AI authoring tool refusing to guess
+
+The Author page on `ACP-TC-4`, a test case with no block yet. The model (here `gpt-4o-mini`) proposed values, and every field shows where its value came from. Two proposals were **rejected by code** because the model couldn't quote the test case: *"The AI suggested SHARED without quoting the test case, so it wasn't used"* and the same for the ticketed flag. The route is marked **Needs input** because the test case never names one. QA fixes those fields, then **Generate YAML** renders the block.
+
+![Author page: AI-proposed test data with provenance badges and rejected unquoted suggestions](/images/projects/tdms/ui-author-ai.webp)
+
 ## Proof: the test suite
 
 The whole suite runs without a database or network, against fakes for QMetry, the reservation system and the LLM:
@@ -240,20 +274,6 @@ Other tests cover the things that would hurt most in production:
 | `TestEditingAnExistingBlockKeepsItsHash` | No-op edits triggering needless regeneration |
 | `TestWarningsFlagMisdeclaration` | Read-only tests that actually mutate their data |
 | `TestNormalizeToleratesPunctuationButNotWords` | Quote matching being too loose or too strict |
-
-## The web UI
-
-| Page | For |
-| --- | --- |
-| **Dashboard** | Slot counts per environment, next scheduled run, recent runs and problems |
-| **Test cases** | Every test case in the folder with its test data per environment; expand for the raw block and PNR history; select rows → Validate / Heal / Regenerate |
-| **Author** | The AI authoring tool described above |
-| **Custom scan** | Folder- or environment-wide scan, report-only or heal |
-| **Runs** | Live-updating report per run with a filterable, downloadable activity log |
-| **Creation report** | Every PNR created in a date range and what became of it |
-| **Settings / Members** | Integration + test connection, environments, run times, report emails, user management |
-
-*Screenshots of the running UI are coming soon.*
 
 ## What's next
 
