@@ -92,6 +92,7 @@ export const aboutMeData = {
         "Postman API Fundamentals Student Expert"
     ],
     awards: [
+        "Client Delight Award – Q3 2026",
         "Quarterly Performance Award – Q4 2025",
         "Habit Bearer Award",
         "Victory League Award",

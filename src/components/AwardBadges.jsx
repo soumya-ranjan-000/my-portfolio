@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrophy, FaMedal, FaStar, FaAward, FaRibbon, FaTimes } from 'react-icons/fa';
+import { FaTrophy, FaMedal, FaStar, FaAward, FaRibbon, FaTimes, FaHandshake } from 'react-icons/fa';
 
 // High-fidelity inline SVG Wipro Logo
 const WiproLogo = ({ className = "w-4 h-4" }) => (
@@ -45,6 +45,57 @@ const TransUnionLogo = ({ className = "w-4 h-4" }) => (
     </svg>
 );
 
+// High-fidelity inline SVG HTC Global Services logo
+// Boxed "H | T | C" cells with the red "GLOBAL SERVICES" block beneath.
+const HtcLogo = ({ className = "w-4 h-4" }) => (
+    <svg viewBox="0 0 100 100" className={`${className} flex-shrink-0`}>
+        {/* Outer frame around the three letter cells */}
+        <rect x="4" y="22" width="92" height="40" fill="#ffffff" stroke="#111827" strokeWidth="5" />
+        {/* Cell dividers */}
+        <line x1="34.7" y1="22" x2="34.7" y2="62" stroke="#111827" strokeWidth="5" />
+        <line x1="65.3" y1="22" x2="65.3" y2="62" stroke="#111827" strokeWidth="5" />
+        {/* Letters */}
+        <text
+            x="19.3"
+            y="43"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#111827"
+            fontSize="26"
+            fontWeight="700"
+            fontFamily="Arial, Helvetica, sans-serif"
+        >
+            H
+        </text>
+        <text
+            x="50"
+            y="43"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#111827"
+            fontSize="26"
+            fontWeight="700"
+            fontFamily="Arial, Helvetica, sans-serif"
+        >
+            T
+        </text>
+        <text
+            x="80.7"
+            y="43"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#111827"
+            fontSize="26"
+            fontWeight="700"
+            fontFamily="Arial, Helvetica, sans-serif"
+        >
+            C
+        </text>
+        {/* GLOBAL SERVICES block */}
+        <rect x="4" y="66" width="92" height="16" fill="#e4002b" />
+    </svg>
+);
+
 const CompanyLogo = ({ logoKey, sizeClass = "w-4 h-4" }) => {
     if (logoKey === 'wipro') {
         return <WiproLogo className={sizeClass} />;
@@ -52,10 +103,24 @@ const CompanyLogo = ({ logoKey, sizeClass = "w-4 h-4" }) => {
     if (logoKey === 'transunion') {
         return <TransUnionLogo className={sizeClass} />;
     }
+    if (logoKey === 'htc') {
+        return <HtcLogo className={sizeClass} />;
+    }
     return null;
 };
 
 const awards = [
+    {
+        id: 'htc-client-delight-q3-2026',
+        title: 'Client Delight Award – Q3 2026',
+        company: 'HTC Global Services',
+        logo: 'htc',
+        description: 'Bravo! Rewards & Recognition award received on 27-Oct-2026 for client delight, nominated for being technically sound and hard working on the Etihad Airways engagement.',
+        icon: FaHandshake,
+        color: 'from-rose-400 to-indigo-500',
+        glowColor: 'group-hover:border-rose-500/30 group-hover:shadow-rose-500/5',
+        image: '/images/awards/htc-client-delight-q3-2026.jpg'
+    },
     {
         id: 'tu-q4-2025',
         title: 'Quarterly Performance Award – Q4 2025',
@@ -65,7 +130,7 @@ const awards = [
         icon: FaTrophy,
         color: 'from-cyan-400 to-blue-500',
         glowColor: 'group-hover:border-cyan-500/30 group-hover:shadow-cyan-500/5',
-        image: 'https://media.licdn.com/dms/image/v2/D562DAQGxbFJjDD54vg/profile-treasury-image-shrink_800_800/B56ZstZXu8IkAY-/0/1765993191704?e=1781294400&v=beta&t=LF1t9mAg_W-DamoW6Q7P5q8VyV3WgCOzKdtAh6YUUQo'
+        image: '/images/awards/tu-q4-2025.jpg'
     },
     {
         id: 'wipro-habit-bearer',
@@ -121,6 +186,11 @@ const awards = [
 
 function AwardBadges() {
     const [selectedAward, setSelectedAward] = useState(null);
+    const [imageFailed, setImageFailed] = useState(false);
+
+    useEffect(() => {
+        setImageFailed(false);
+    }, [selectedAward]);
 
     useEffect(() => {
         if (!selectedAward) return;
@@ -211,13 +281,14 @@ function AwardBadges() {
                                 {selectedAward.description}
                             </p>
 
-                            {selectedAward.image && (
+                            {selectedAward.image && !imageFailed && (
                                 <div className="mt-6 overflow-hidden rounded-lg border border-line bg-dark-950">
                                     <img
                                         src={selectedAward.image}
                                         alt={selectedAward.title}
                                         className="h-auto max-h-[300px] w-full object-contain"
                                         loading="lazy"
+                                        onError={() => setImageFailed(true)}
                                     />
                                 </div>
                             )}

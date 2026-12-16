@@ -515,6 +515,13 @@ export const storageManager = {
   },
 
   async fetchRemoteTargets() {
+    // Without an owner/repo the raw.githubusercontent URL collapses into a
+    // malformed path (".../main/data/storage-targets.json") and 404s noisily
+    // in the console. Skip the request entirely and fall back to local config.
+    if (!GITHUB_OWNER || !GITHUB_REPO) {
+      return null;
+    }
+
     try {
       const response = await fetch(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/data/storage-targets.json`);
       let remoteTargets = null;
