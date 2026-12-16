@@ -1,5 +1,15 @@
 [
   {
+    "name": "portfolio-cms.json",
+    "path": "data/projects/portfolio-cms.json",
+    "type": "file"
+  },
+  {
+    "name": "portfolio-cms.md",
+    "path": "data/projects/portfolio-cms.md",
+    "type": "file"
+  },
+  {
     "name": "test-data-management-system.json",
     "path": "data/projects/test-data-management-system.json",
     "type": "file"

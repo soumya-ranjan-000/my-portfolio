@@ -1,0 +1,13 @@
+{
+  "id": "portfolio-cms",
+  "slug": "portfolio-cms",
+  "title": "This Portfolio: A React Site with a Git-Backed CMS",
+  "description": "The site you are reading. A React + Vite portfolio with an admin console behind GitHub OAuth that writes Markdown straight to the repo, so every edit is a commit. Content is read from multiple pluggable storage targets with a three-tier fallback, and the reader supports Mermaid diagrams, KaTeX math and syntax highlighting.",
+  "image": "/images/projects/portfolio/cover.png",
+  "github": "https://github.com/soumya-ranjan-000/my-portfolio",
+  "demo": "https://github.com/soumya-ranjan-000/my-portfolio",
+  "status": "published",
+  "tags": ["react", "vite", "tailwind", "cms", "github-oauth", "markdown"],
+  "notebooks": [],
+  "updatedAt": "2026-12-16T00:00:00.000Z"
+}
