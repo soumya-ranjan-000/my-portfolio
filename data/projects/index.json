@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "name": "test-data-management-system.json",
+    "path": "data/projects/test-data-management-system.json",
+    "type": "file"
+  },
+  {
+    "name": "test-data-management-system.md",
+    "path": "data/projects/test-data-management-system.md",
+    "type": "file"
+  }
+]
