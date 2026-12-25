@@ -30,11 +30,11 @@ function Contact() {
                 >
                     <p className="eyebrow mb-6"><span className="text-primary-400">04</span>&nbsp;&nbsp;Contact</p>
                     <h1 className="display text-6xl md:text-8xl">
-                        Let's <em className="italic text-primary-400">talk</em> quality.
+                        Let's <em className="italic text-primary-400">talk</em> AI.
                     </h1>
                     <p className="mt-8 max-w-md text-lg leading-relaxed text-paper-muted">
-                        Hiring for test automation, want a second opinion on a framework, or just
-                        want to compare notes on AI-assisted testing? My inbox is open.
+                        Hiring an AI Engineer, turning a RAG or agent prototype into something
+                        production-ready, or want to compare notes on LLM evaluation? My inbox is open.
                     </p>
 
                     <a
@@ -47,7 +47,7 @@ function Contact() {
                     <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-line pt-6 text-sm">
                         <div>
                             <dt className="eyebrow mb-2">Based in</dt>
-                            <dd className="text-paper">Bengaluru, India</dd>
+                            <dd className="text-paper">Abu Dhabi, UAE</dd>
                         </div>
                         <div>
                             <dt className="eyebrow mb-2">Elsewhere</dt>

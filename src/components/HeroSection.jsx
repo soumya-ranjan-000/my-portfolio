@@ -10,8 +10,8 @@ const fadeUp = (delay = 0) => ({
 });
 
 const tools = [
-    'Playwright', 'Selenium', 'Robot Framework', 'RestAssured', 'Cucumber', 'TestNG',
-    'Testcontainers', 'Kafka', 'Docker', 'Jenkins', 'Grafana', 'MCP', 'RAG', 'DeepEval', 'LangGraph', 'LangFuse', 'Python', 'Java',
+    'Python', 'LangGraph', 'LangChain', 'RAG', 'Vertex AI', 'Gemini', 'Claude', 'Google ADK', 'Neo4j',
+    'DeepEval', 'RAGAS', 'LangSmith', 'Langfuse', 'Cognigy', 'Azure Speech', 'ElevenLabs', 'AWS', 'Docker', 'Kubernetes',
 ];
 
 function HeroSection() {
@@ -34,20 +34,20 @@ function HeroSection() {
                     <motion.div {...fadeUp(0)} className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2">
                         <span className="chip border-primary-400/25 text-primary-300">
                             <span className="h-1.5 w-1.5 rounded-full bg-primary-400" />
-                            Currently Senior AI Test Engineer @ Etihad Airways
+                            Currently AI Engineer @ HTC Global · Etihad Airways
                         </span>
                         <span className="eyebrow">Abu Dhabi, UAE</span>
                     </motion.div>
 
                     <motion.h1 {...fadeUp(0.08)} className="display text-[3.4rem] sm:text-7xl lg:text-[5.75rem]">
-                        I build the tests that let teams{' '}
-                        <em className="italic text-primary-400">ship with confidence.</em>
+                        I build AI agents that teams can{' '}
+                        <em className="italic text-primary-400">actually trust.</em>
                     </motion.h1>
 
                     <motion.p {...fadeUp(0.16)} className="mt-8 max-w-xl text-lg leading-relaxed text-paper-muted">
-                        I'm <span className="text-paper">Soumya Ranjan</span>, a QA automation engineer. I design
-                        automation frameworks, wire them into CI/CD, and these days evaluate AI agents:
-                        LLM-as-a-judge, RAG validation and red teaming for voice and chat assistants.
+                        I'm <span className="text-paper">Soumya Ranjan</span>, an AI Engineer. I build
+                        RAG pipelines and agentic workflows with LangGraph and LangChain, plus the
+                        evaluation, guardrails and observability needed to release them safely.
                     </motion.p>
 
                     <motion.div {...fadeUp(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
@@ -80,7 +80,7 @@ function HeroSection() {
                     {/* Test-report overlay */}
                     <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-line bg-dark-900/85 p-4 font-mono text-[11.5px] backdrop-blur-md">
                         <div className="mb-3 flex items-center justify-between text-paper-dim">
-                            <span>$ run profile.spec</span>
+                            <span>$ eval profile.agent</span>
                             <span className="text-primary-400">PASS</span>
                         </div>
                         <ul className="space-y-1.5">

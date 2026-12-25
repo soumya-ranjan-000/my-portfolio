@@ -8,11 +8,11 @@ import Awards from '../components/about/Awards';
 import SectionHeader from '../components/SectionHeader';
 
 const skills = [
-    { title: 'Automation', items: ['Playwright', 'Selenium', 'Robot Framework', 'Appium', 'Cucumber'] },
-    { title: 'API & Data', items: ['RestAssured', 'Kafka', 'Testcontainers', 'MongoDB'] },
-    { title: 'Languages', items: ['Python', 'Java', 'JavaScript', 'C#'] },
-    { title: 'Frontend', items: ['React', 'Tailwind CSS', 'HTML5 / CSS3', 'Framer Motion'] },
-    { title: 'Tooling', items: ['Git', 'Docker', 'Jenkins', 'Postman', 'Grafana', 'JIRA'] },
+    { title: 'GenAI & Agents', items: ['LangGraph', 'LangChain', 'Google ADK', 'RAG', 'Multi-agent systems', 'Tool calling', 'Prompt engineering'] },
+    { title: 'Models & Retrieval', items: ['Vertex AI', 'Gemini', 'Claude Sonnet', 'Gemma', 'Neo4j vector search', 'Azure Speech', 'ElevenLabs'] },
+    { title: 'Evaluation & Tracing', items: ['DeepEval', 'RAGAS', 'LLM-as-a-judge', 'Guardrails', 'LangSmith', 'Langfuse'] },
+    { title: 'Languages & Testing', items: ['Python', 'SQL', 'JavaScript', 'Apex', 'PyTest', 'Playwright', 'k6 / Locust'] },
+    { title: 'Cloud & Integration', items: ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions', 'REST / SOAP', 'MuleSoft', 'Salesforce'] },
 ];
 
 function About() {
@@ -27,17 +27,18 @@ function About() {
                 >
                     <p className="eyebrow mb-6"><span className="text-primary-400">03</span>&nbsp;&nbsp;About</p>
                     <h1 className="display text-6xl md:text-8xl">
-                        Quality is a feature. <em className="italic text-primary-400">I engineer it.</em>
+                        From prototype <em className="italic text-primary-400">to production AI.</em>
                     </h1>
                     <div className="mt-10 max-w-xl space-y-5 text-lg leading-relaxed text-paper-muted">
                         <p>
-                            I'm an SDET and automation engineer with a knack for building robust testing
-                            frameworks. From Salesforce suites at Wipro and agentic test tooling at TransUnion
-                            to evaluating Etihad's AI voice and chat agents, I like the hard part: making tests fast, stable and trusted.
+                            I'm an AI Engineer with nearly 6 years of enterprise software experience across
+                            airline, banking and FinTech. From Salesforce and Einstein AI at Wipro, to RAG and
+                            agentic applications at TransUnion, to Etihad's voice and chat agents, I like the
+                            hard part: making AI systems grounded, observable and safe to release.
                         </p>
                         <p>
-                            Outside work I explore new tech, contribute to open source and game. I believe
-                            clean code and efficient automation make software delivery smoother and faster.
+                            I work embedded with client teams to turn business documents, policies and workflows
+                            into AI systems. Outside work I explore new tech, contribute to open source and game.
                         </p>
                     </div>
                     <div className="mt-10 flex flex-wrap gap-3">

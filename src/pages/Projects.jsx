@@ -57,7 +57,7 @@ function Projects() {
                 <p className="eyebrow mb-6"><span className="text-primary-400">01</span>&nbsp;&nbsp;Work</p>
                 <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                     <h1 className="display text-6xl md:text-8xl">
-                        Projects <em className="italic text-paper-muted">&amp;</em> frameworks
+                        Projects <em className="italic text-paper-muted">&amp;</em> systems
                     </h1>
                     {!loadingProjects && (
                         <span className="font-mono text-xs text-paper-dim md:pb-3">
@@ -66,8 +66,8 @@ function Projects() {
                     )}
                 </div>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper-muted">
-                    Testing frameworks, AI-powered automation, reporting dashboards and
-                    event-driven validation pipelines, each built around a real QA problem.
+                    AI-assisted tooling, self-healing automation, event-driven services and the
+                    engineering around them, each built around a real problem.
                 </p>
             </motion.header>
 
@@ -91,7 +91,7 @@ function Projects() {
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder="Search — e.g. playwright, kafka"
+                                    placeholder="Search — e.g. ai, python, kafka"
                                     className="w-full border-0 bg-transparent py-1.5 pl-6 pr-2 text-sm text-paper placeholder:text-paper-dim focus:outline-none focus:ring-0"
                                 />
                             </label>

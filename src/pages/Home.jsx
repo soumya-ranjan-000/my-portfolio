@@ -18,7 +18,9 @@ function ProjectSkeleton() {
 
 function Home() {
   const { projects, loadingProjects } = useCMS();
-  const featured = projects.slice(0, 4);
+  // Lead with AI work; the sort is stable, so everything else keeps its order.
+  const isAI = (p) => Boolean(p.tags?.some((t) => t.trim().toLowerCase() === 'ai'));
+  const featured = [...projects].sort((a, b) => isAI(b) - isAI(a)).slice(0, 4);
 
   return (
     <div className="w-full">
@@ -29,7 +31,7 @@ function Home() {
         <SectionHeader
           index="01"
           label="Selected work"
-          title={<>Frameworks, pipelines <em className="italic text-paper-muted">&amp;</em> experiments</>}
+          title={<>AI tooling, systems <em className="italic text-paper-muted">&amp;</em> experiments</>}
           action={
             <Link to="/projects" className="btn-outline group">
               All projects
@@ -37,8 +39,8 @@ function Home() {
             </Link>
           }
         >
-          From BDD suites and contract tests to self-healing locators and event-driven
-          validation, these are the things I've built to make quality measurable.
+          From an AI authoring tool that can't invent values to Gemini-powered self-healing
+          and event-driven services, these are things I've built in the open.
         </SectionHeader>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -103,7 +105,7 @@ function Home() {
           <div className="pointer-events-none absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]" />
           <p className="eyebrow relative mb-6">Next step</p>
           <h2 className="display relative mx-auto max-w-3xl text-5xl md:text-7xl">
-            Need a test strategy that <em className="italic text-primary-400">actually holds?</em>
+            Need an AI system that <em className="italic text-primary-400">holds up in production?</em>
           </h2>
           <div className="relative mt-10 flex flex-wrap justify-center gap-3">
             <Link to="/contact" className="btn-primary">Start a conversation</Link>

@@ -57,11 +57,11 @@ export default function Articles() {
             <header className="mb-14">
               <p className="eyebrow mb-6"><span className="text-secondary-400">02</span>&nbsp;&nbsp;Writing</p>
               <h1 className="display text-6xl md:text-8xl">
-                Notes from the <em className="italic text-secondary-400">test bench</em>
+                Notes from the <em className="italic text-secondary-400">AI workbench</em>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper-muted">
-                Technical guides, test automation strategies and lessons from building
-                AI-assisted QA tooling.
+                Technical guides on RAG, agentic AI and cloud-native infrastructure, with
+                lessons from building and evaluating AI systems.
               </p>
             </header>
 
@@ -75,7 +75,7 @@ export default function Articles() {
               <div className="rounded-2xl border border-dashed border-line px-6 py-20 text-center">
                 <p className="display text-4xl">Drafts in progress</p>
                 <p className="mx-auto mt-4 max-w-md text-paper-muted">
-                  Deep dives on automation testing, microservice validation and design systems are on the way.
+                  Deep dives on RAG, agentic workflows and LLM evaluation are on the way.
                 </p>
               </div>
             ) : (

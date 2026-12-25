@@ -126,7 +126,7 @@ const awards = [
         title: 'Quarterly Performance Award – Q4 2025',
         company: 'TransUnion',
         logo: 'transunion',
-        description: 'Awarded for outstanding performance, ownership, and contribution to test automation. Improved test stability, execution efficiency, and delivered reliable results leveraging GenAI.',
+        description: 'Awarded for outstanding performance, ownership and contributions in Q4 2025, delivering efficient, reliable results leveraging GenAI.',
         icon: FaTrophy,
         color: 'from-cyan-400 to-blue-500',
         glowColor: 'group-hover:border-cyan-500/30 group-hover:shadow-cyan-500/5',
@@ -167,7 +167,7 @@ const awards = [
         title: 'Inspiring Performance Award',
         company: 'Wipro',
         logo: 'wipro',
-        description: 'Recognized for high-impact achievements, outstanding SDET contributions, and driving automation success.',
+        description: 'Recognized for high-impact achievements, outstanding engineering contributions, and driving automation success.',
         icon: FaMedal,
         color: 'from-purple-400 to-indigo-500',
         glowColor: 'group-hover:border-purple-500/30 group-hover:shadow-purple-500/5'
