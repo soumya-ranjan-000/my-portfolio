@@ -1,5 +1,16 @@
 import { motion } from 'framer-motion';
 
+const Achievements = ({ items }) => (
+    <ul className="mt-4 max-w-2xl space-y-2">
+        {items.map((ach, i) => (
+            <li key={i} className="flex gap-3 text-sm leading-relaxed text-paper-muted">
+                <span className="mt-[3px] font-mono text-[11px] text-primary-400">✓</span>
+                <span>{ach}</span>
+            </li>
+        ))}
+    </ul>
+);
+
 const Timeline = ({ data }) => (
     <ol className="border-t border-line">
         {data.map((item, idx) => (
@@ -19,15 +30,18 @@ const Timeline = ({ data }) => (
                     <h3 className="text-xl font-medium text-paper">{item.role || item.degree}</h3>
                     <p className="mt-1 text-primary-300/90">{item.company || item.institution}</p>
                     {item.description && <p className="mt-3 max-w-2xl text-paper-muted">{item.description}</p>}
-                    {item.achievements && (
-                        <ul className="mt-4 max-w-2xl space-y-2">
-                            {item.achievements.map((ach, i) => (
-                                <li key={i} className="flex gap-3 text-sm leading-relaxed text-paper-muted">
-                                    <span className="mt-[3px] font-mono text-[11px] text-primary-400">✓</span>
-                                    <span>{ach}</span>
+                    {item.achievements && <Achievements items={item.achievements} />}
+                    {item.engagements && (
+                        <ol className="mt-6 space-y-8 border-l border-line pl-5 md:pl-6">
+                            {item.engagements.map((eng) => (
+                                <li key={eng.client}>
+                                    <h4 className="text-lg font-medium text-paper">{eng.client}</h4>
+                                    <p className="mt-1 text-sm text-primary-300/90">{eng.role}</p>
+                                    <p className="mt-3 max-w-2xl text-paper-muted">{eng.description}</p>
+                                    <Achievements items={eng.achievements} />
                                 </li>
                             ))}
-                        </ul>
+                        </ol>
                     )}
                 </div>
             </motion.li>
