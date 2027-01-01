@@ -57,7 +57,7 @@ export default function Articles() {
             <header className="mb-14">
               <p className="eyebrow mb-6"><span className="text-secondary-400">02</span>&nbsp;&nbsp;Writing</p>
               <h1 className="display text-6xl md:text-8xl">
-                Notes from the <em className="italic text-secondary-400">AI workbench</em>
+                Notes from the <em className="italic text-secondary-400">test bench</em>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper-muted">
                 Technical guides on RAG, agentic AI and cloud-native infrastructure, with

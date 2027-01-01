@@ -16,7 +16,7 @@ function Footer() {
         <div>
           <p className="display text-3xl">Soumya Ranjan</p>
           <p className="mt-2 max-w-xs text-sm text-paper-muted">
-            AI Engineer. Building LLM, RAG and agentic systems you can trust.
+            Senior Automation QA Lead. Making software, and AI agents, boringly reliable.
           </p>
         </div>
 

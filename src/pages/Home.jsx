@@ -8,6 +8,13 @@ import SectionHeader from '../components/SectionHeader';
 import { useCMS } from '../hooks/useCMS';
 import { aboutMeData } from '../data/aboutMe';
 
+const FEATURED_SLUGS = [
+  'test-data-management-system',
+  'automation-framework-playwright',
+  'self-healing-robot-framework-gemini',
+  'how-i-analyzed-scalability-and-end-to-end-latency-for-aws-hosted-batch-servers-using-k6',
+];
+
 function ProjectSkeleton() {
   return (
     <div className="h-[380px] animate-pulse rounded-2xl border border-line bg-dark-800/50 p-2">
@@ -18,9 +25,12 @@ function ProjectSkeleton() {
 
 function Home() {
   const { projects, loadingProjects } = useCMS();
-  // Lead with AI work; the sort is stable, so everything else keeps its order.
-  const isAI = (p) => Boolean(p.tags?.some((t) => t.trim().toLowerCase() === 'ai'));
-  const featured = [...projects].sort((a, b) => isAI(b) - isAI(a)).slice(0, 4);
+  // Pinned projects lead in this order; the sort is stable, so the rest keep theirs.
+  const rank = (p) => {
+    const i = FEATURED_SLUGS.indexOf(p.slug);
+    return i === -1 ? FEATURED_SLUGS.length : i;
+  };
+  const featured = [...projects].sort((a, b) => rank(a) - rank(b)).slice(0, 4);
 
   return (
     <div className="w-full">
@@ -31,7 +41,7 @@ function Home() {
         <SectionHeader
           index="01"
           label="Selected work"
-          title={<>AI tooling, systems <em className="italic text-paper-muted">&amp;</em> experiments</>}
+          title={<>Frameworks, tooling <em className="italic text-paper-muted">&amp;</em> experiments</>}
           action={
             <Link to="/projects" className="btn-outline group">
               All projects
@@ -39,8 +49,8 @@ function Home() {
             </Link>
           }
         >
-          From an AI authoring tool that can't invent values to Gemini-powered self-healing
-          and event-driven services, these are things I've built in the open.
+          From test data that heals itself and Gemini-powered locators to BDD frameworks and
+          k6 load tests on AWS, these are things I've built in the open.
         </SectionHeader>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -105,7 +115,7 @@ function Home() {
           <div className="pointer-events-none absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]" />
           <p className="eyebrow relative mb-6">Next step</p>
           <h2 className="display relative mx-auto max-w-3xl text-5xl md:text-7xl">
-            Need an AI system that <em className="italic text-primary-400">holds up in production?</em>
+            Need a test strategy that <em className="italic text-primary-400">actually holds?</em>
           </h2>
           <div className="relative mt-10 flex flex-wrap justify-center gap-3">
             <Link to="/contact" className="btn-primary">Start a conversation</Link>

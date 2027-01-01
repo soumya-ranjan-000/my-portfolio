@@ -8,11 +8,11 @@ import Awards from '../components/about/Awards';
 import SectionHeader from '../components/SectionHeader';
 
 const skills = [
-    { title: 'GenAI & Agents', items: ['LangGraph', 'LangChain', 'Google ADK', 'RAG', 'Multi-agent systems', 'Tool calling', 'Prompt engineering'] },
-    { title: 'Models & Retrieval', items: ['Vertex AI', 'Gemini', 'Claude Sonnet', 'Gemma', 'Neo4j vector search', 'Azure Speech', 'ElevenLabs'] },
-    { title: 'Evaluation & Tracing', items: ['DeepEval', 'RAGAS', 'LLM-as-a-judge', 'Guardrails', 'LangSmith', 'Langfuse'] },
-    { title: 'Languages & Testing', items: ['Python', 'SQL', 'JavaScript', 'Apex', 'PyTest', 'Playwright', 'k6 / Locust'] },
-    { title: 'Cloud & Integration', items: ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions', 'REST / SOAP', 'MuleSoft', 'Salesforce'] },
+    { title: 'Test Automation', items: ['Selenium WebDriver', 'Playwright', 'Appium', 'TestNG', 'Cucumber (BDD)', 'Robot Framework', 'PyTest'] },
+    { title: 'API & Data', items: ['REST Assured', 'Postman', 'Swagger / OpenAPI', 'Contract testing', 'OAuth 2.0', 'Kafka / RabbitMQ', 'SQL'] },
+    { title: 'AI & LLM Testing', items: ['DeepEval', 'RAGAS', 'LLM-as-a-judge', 'Golden datasets', 'Prompt injection', 'LangGraph / LangChain', 'LangSmith / LangFuse'] },
+    { title: 'Languages & Performance', items: ['Java', 'Python', 'JavaScript', 'Shell / Bash', 'k6', 'Locust', 'CloudWatch / Splunk'] },
+    { title: 'CI/CD & Cloud', items: ['Jenkins', 'GitHub Actions', 'GitLab CI', 'Azure DevOps', 'Docker / Kubernetes', 'AWS / GCP', 'BrowserStack'] },
 ];
 
 function About() {
@@ -27,18 +27,19 @@ function About() {
                 >
                     <p className="eyebrow mb-6"><span className="text-primary-400">03</span>&nbsp;&nbsp;About</p>
                     <h1 className="display text-6xl md:text-8xl">
-                        From prototype <em className="italic text-primary-400">to production AI.</em>
+                        Quality is a feature. <em className="italic text-primary-400">I engineer it.</em>
                     </h1>
                     <div className="mt-10 max-w-xl space-y-5 text-lg leading-relaxed text-paper-muted">
                         <p>
-                            I'm an AI Engineer with nearly 6 years of enterprise software experience across
-                            airline, banking and FinTech. From Salesforce and Einstein AI at Wipro, to RAG and
-                            agentic applications at TransUnion, to Etihad's voice and chat agents, I like the
-                            hard part: making AI systems grounded, observable and safe to release.
+                            I'm a hands-on Senior Automation QA Lead and SDET with 6 years of automation testing
+                            across airline, banking and FinTech, for Etihad Airways, Qatar Airways, Charles Schwab
+                            and TransUnion. I've led QA teams at 3 employers, and currently lead 7 people across
+                            onshore and offshore, setting test strategy, automation standards and release gates.
                         </p>
                         <p>
-                            I work embedded with client teams to turn business documents, policies and workflows
-                            into AI systems. Outside work I explore new tech, contribute to open source and game.
+                            Along the way that has meant 70% better test execution efficiency, 85% more coverage and
+                            40% fewer critical production defects. These days I also evaluate conversational AI
+                            agents. Outside work I explore new tech, contribute to open source and game.
                         </p>
                     </div>
                     <div className="mt-10 flex flex-wrap gap-3">
