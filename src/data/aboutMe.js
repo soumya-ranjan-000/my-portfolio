@@ -41,34 +41,38 @@ export const aboutMeData = {
                 "Created 2 in-house tools: an LLM-based self-healing locator for Robot Framework, and a database client that connects 5 data sources and generates SQL through an AI chatbot."
             ]
         },
-        // Two client engagements under one Wipro tenure; the résumé only dates the tenure.
+        // One tenure, two client engagements; the résumé only dates the tenure.
         {
-            company: "Wipro · Charles Schwab",
-            role: "Senior Project Engineer, QA Lead",
-            location: "Bengaluru, India",
-            duration: "02.2021 - 06.2025",
-            description: "Two-year banking engagement within my Wipro tenure, leading a 3-person QA team for one year and automating Salesforce and core banking regression.",
-            achievements: [
-                "Automated Salesforce Sales Cloud and Service Cloud regression in Selenium and Playwright, increasing end-to-end test coverage by 85% and reducing critical production defects by 40%.",
-                "Set up smoke and sanity checks on 3 critical Salesforce workflows (leads, cases, accounts) before UAT.",
-                "Built REST Assured and Postman suites for Salesforce, MuleSoft and core banking APIs, covering OAuth 2.0 and failover.",
-                "Connected UI and API suites to Jenkins, GitLab CI and Azure DevOps with Allure and Extent reporting, and ran cross-browser tests on 4 browsers.",
-                "Logged and tracked 200+ defects in Jira with severity classification and root cause analysis."
-            ]
-        },
-        {
-            company: "Wipro · Qatar Airways",
+            company: "Wipro",
             role: "Senior Project Engineer",
             location: "Bengaluru, India",
             duration: "02.2021 - 06.2025",
-            description: "2.4-year airline engagement within my Wipro tenure, building the automation framework behind booking, servicing and check-in.",
-            achievements: [
-                "Architected a Java, Selenium, Playwright, TestNG and Cucumber (BDD) framework and automated 14 booking workflows, from flight search and reservation to payment, check-in, refunds and rebooking.",
-                "Led automation design reviews and mentored junior QA engineers on framework and coding standards.",
-                "Designed REST Assured and Postman suites for 7 API domains, covering authentication, schema, contract and third-party integration checks.",
-                "Tested 4 platforms (web, mobile, Crew Management, Salesforce CRM), with Appium for Android and iOS.",
-                "Used SQL to verify 6 data areas, including reservations, ticketing, payments and loyalty points.",
-                "Ran parallel suites in Jenkins, BrowserStack and LambdaTest, and supported production release validation."
+            engagements: [
+                {
+                    role: "Senior Project Engineer, QA Lead",
+                    client: "Charles Schwab",
+                    description: "Two-year banking engagement, leading a 3-person QA team for one year and automating Salesforce and core banking regression.",
+                    achievements: [
+                        "Automated Salesforce Sales Cloud and Service Cloud regression in Selenium and Playwright, increasing end-to-end test coverage by 85% and reducing critical production defects by 40%.",
+                        "Set up smoke and sanity checks on 3 critical Salesforce workflows (leads, cases, accounts) before UAT.",
+                        "Built REST Assured and Postman suites for Salesforce, MuleSoft and core banking APIs, covering OAuth 2.0 and failover.",
+                        "Connected UI and API suites to Jenkins, GitLab CI and Azure DevOps with Allure and Extent reporting, and ran cross-browser tests on 4 browsers.",
+                        "Logged and tracked 200+ defects in Jira with severity classification and root cause analysis."
+                    ]
+                },
+                {
+                    role: "Software Trainee",
+                    client: "Qatar Airways",
+                    description: "2.4-year airline engagement, building the automation framework behind booking, servicing and check-in.",
+                    achievements: [
+                        "Architected a Java, Selenium, Playwright, TestNG and Cucumber (BDD) framework and automated 14 booking workflows, from flight search and reservation to payment, check-in, refunds and rebooking.",
+                        "Led automation design reviews and mentored junior QA engineers on framework and coding standards.",
+                        "Designed REST Assured and Postman suites for 7 API domains, covering authentication, schema, contract and third-party integration checks.",
+                        "Tested 4 platforms (web, mobile, Crew Management, Salesforce CRM), with Appium for Android and iOS.",
+                        "Used SQL to verify 6 data areas, including reservations, ticketing, payments and loyalty points.",
+                        "Ran parallel suites in Jenkins, BrowserStack and LambdaTest, and supported production release validation."
+                    ]
+                }
             ]
         }
     ],

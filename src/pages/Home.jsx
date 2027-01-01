@@ -89,7 +89,19 @@ function Home() {
               <span className="font-mono text-xs text-paper-dim md:pt-1.5">{job.duration}</span>
               <div>
                 <h3 className="text-xl font-medium text-paper">{job.role}</h3>
-                <p className="mt-1.5 max-w-2xl text-paper-muted">{job.description}</p>
+                {job.description && <p className="mt-1.5 max-w-2xl text-paper-muted">{job.description}</p>}
+                {job.engagements && (
+                  <ol className="mt-4 space-y-4 border-l border-line pl-5">
+                    {job.engagements.map((eng) => (
+                      <li key={eng.client}>
+                        <h4 className="text-paper">
+                          {eng.client} <span className="text-sm text-paper-dim">· {eng.role}</span>
+                        </h4>
+                        <p className="mt-1 max-w-2xl text-paper-muted">{eng.description}</p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
               </div>
               <span className="text-sm text-paper md:pt-1">{job.company}</span>
             </motion.li>
