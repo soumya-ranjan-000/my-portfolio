@@ -30,11 +30,11 @@ function Contact() {
                 >
                     <p className="eyebrow mb-6"><span className="text-primary-400">04</span>&nbsp;&nbsp;Contact</p>
                     <h1 className="display text-6xl md:text-8xl">
-                        Let's <em className="italic text-primary-400">talk</em> AI.
+                        Let's <em className="italic text-primary-400">talk</em> quality.
                     </h1>
                     <p className="mt-8 max-w-md text-lg leading-relaxed text-paper-muted">
-                        Hiring an AI Engineer, turning a RAG or agent prototype into something
-                        production-ready, or want to compare notes on LLM evaluation? My inbox is open.
+                        Hiring a QA lead or SDET, want a second opinion on an automation framework, or
+                        want to compare notes on testing AI agents? My inbox is open.
                     </p>
 
                     <a
